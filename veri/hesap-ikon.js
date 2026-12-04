@@ -66,3 +66,6 @@ html[data-tema="gunduz"] nav .hik .hik-menu a:hover,html[data-tema="gunduz"] nav
 
 // Görüş bildir sekmesi (test dönemi): her sayfaya bu dosyayla gelir (veri/gorus.js)
 ;(()=>{const s=document.currentScript;if(!s||!s.src)return;const g=document.createElement("script");g.src=s.src.replace(/[^/]*$/,"")+"gorus.js";g.defer=true;document.head.appendChild(g)})();
+
+// Telefonda alt kısayol bandı (Ana sayfa · Pazar · Ara · Kaydır · Hesabım): her sayfaya bu dosyayla gelir (veri/alt-bar.js)
+;(()=>{const s=document.currentScript;if(!s||!s.src)return;const g=document.createElement("script");g.src=s.src.replace(/[^/]*$/,"")+"alt-bar.js";g.defer=true;document.head.appendChild(g)})();
