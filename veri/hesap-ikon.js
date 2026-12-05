@@ -35,7 +35,9 @@ html[data-tema="gunduz"] .hik-tema{color:#111114}
 html[data-tema="gunduz"] .hik-tb{border-color:#c9c9d0}
 html[data-tema="gunduz"] .hik-tb[aria-pressed="true"]{border-color:#e8201c}
 html[data-tema="gunduz"] nav .hik .hik-menu a:hover,html[data-tema="gunduz"] nav .hik .hik-menu a:focus-visible{background:#f1f1f3}
-.hik-sag{display:flex;align-items:center;gap:18px}`;
+.hik-sag{display:flex;align-items:center;gap:18px}
+nav .hik .hik-btn.uye,html[data-tema="gunduz"] nav .hik .hik-btn.uye{background:#1b2fa0;border-color:#1b2fa0;color:#fff;box-shadow:0 0 0 3px rgba(27,47,160,.35)}
+nav .hik .hik-btn.uye:hover{background:#e8201c;border-color:#e8201c}`;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const k=document.createElement('span');k.className='hik';
   k.innerHTML=`<button class="hik-btn" id="hikBtn" type="button" aria-label="Hesap ve bilgiler" aria-expanded="false" aria-controls="hikMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-6.6 8.5-6.6s7.7 2.2 8.5 6.6"/></svg></button>
@@ -56,7 +58,7 @@ html[data-tema="gunduz"] nav .hik .hik-menu a:hover,html[data-tema="gunduz"] nav
   TB.forEach(x=>x.onclick=()=>hpTema(x.dataset.tema));
   // giriş yapan üyeye her sayfada görünür Hesabım yolu
   const hy=document.createElement('a');hy.className='hik-hesap';hy.href=y('hesap');hy.textContent='Hesabım';k.insertBefore(hy,b);
-  const uyeIsle=()=>{let v=false;try{v=localStorage.getItem('hp-uye')==='1'}catch(e){}hy.hidden=!v};uyeIsle();addEventListener('hpuye',uyeIsle);addEventListener('storage',e=>{if(e.key==='hp-uye')uyeIsle()});
+  const uyeIsle=()=>{let v=false;try{v=localStorage.getItem('hp-uye')==='1'}catch(e){}hy.hidden=true;b.classList.toggle('uye',v);b.setAttribute('aria-label',v?'Hesabım (giriş yapıldı)':'Hesap ve bilgiler')};   /* 'Hesabım' yazısı yok; giriş yapınca simge mavi (Tolga 05.12) */uyeIsle();addEventListener('hpuye',uyeIsle);addEventListener('storage',e=>{if(e.key==='hp-uye')uyeIsle()});
   const kapa=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')};
   b.addEventListener('click',e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});
   m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(kapa,0)});

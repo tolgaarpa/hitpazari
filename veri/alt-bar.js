@@ -28,7 +28,7 @@
   #ara .sonuc{padding-bottom:${H+40}px!important}
   /* kaydırmalı uygulama: kendi alt sekmeleri yerine bu band; deste bandın üstünde biter */
   html.hpab-deste #app>nav{display:none!important}
-  html.hpab-deste #app{padding-bottom:calc(${H}px + env(safe-area-inset-bottom))!important}
+  html.hpab-deste #app{height:calc(100% - ${H}px - env(safe-area-inset-bottom))!important;padding-bottom:0!important;overflow:hidden}   /* uygulamanın içindeki her şey (giriş tüneli, Kaydırmaya başla, teklif/satın al penceresi) bandın üstünde biter */
   html.hpab-deste body{padding-bottom:0}
   html.hpab-deste #ara{bottom:calc(${H}px + env(safe-area-inset-bottom))!important}
   .katman{padding-bottom:calc(${H+24}px + env(safe-area-inset-bottom))!important}
