@@ -2,7 +2,7 @@
 // Her sayfaya hesap-ikon.js ile gelir. Yalnız dar ekranda (<= 760px) görünür; sayfanın alttaki sabit öğeleri bandın üstüne çıkar.
 (()=>{if(window.HP_ALTBAR)return;window.HP_ALTBAR=1;
   const yol=location.pathname,sayfa=/hit\.html$/.test(yol)?'ev':/urun\.html$/.test(yol)?'urun':/(index\.html|\/)$/.test(yol)?'tunel':'diger';
-  const DESTE='https://tolgaarpa.github.io/halalar-app/index.html?t=pazar';
+  const DESTE='https://tolgaarpa.github.io/hitpazari-app/index.html?t=pazar';
   const H=58;   // bandın yüksekliği (px), alttaki güvenli alan hariç
   const css=`.hpab{display:none}
 @media(max-width:760px){
