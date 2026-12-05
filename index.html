@@ -461,7 +461,7 @@ document.body.appendChild(serit);
 const kpen=document.createElement('div');kpen.className='kpen';kpen.hidden=true;document.body.appendChild(kpen);
 function seritYer(){const n=document.querySelector('nav');serit.style.top=(n?Math.round(n.getBoundingClientRect().bottom):64)+'px'}seritYer();addEventListener('resize',seritYer);
 function sec(f,ilk){let L,dsg=false,ad,t=null;
-  if(f==='halalar'){L=HAL_L;ad='Halalar';t=''}else if(f==='dsg'){L=DSG_L;dsg=true;ad=typeof DUKKAN2!=='undefined'?DUKKAN2.ad:'DSG';t='dukkan:2'}
+  if(f==='halalar'){L=HAL_L;ad='Halalar';t='halalar'}else if(f==='dsg'){L=DSG_L;dsg=true;ad=typeof DUKKAN2!=='undefined'?DUKKAN2.ad:'DSG';t='dukkan:2'}
   else if(f==='onsal'){L=ONS_L;ad=typeof DUKKAN3!=='undefined'?DUKKAN3.ad:'Önsal Elektronik';t='dukkan:3'}
   else if(f==='kat'){L=karis(TUM.filter(u=>KSET.has(KAT_(u))));ad=KSET.size===1?[...KSET][0]:KSET.size+' kategori';t='pazar'}
   else{f='hepsi';L=PAZAR_L;ad='Pazar';t='pazar'}
@@ -519,7 +519,7 @@ function desteAdres(id){const p=location.port,yerel={'8766':'8769','8770':'8771'
   const kok=yerel?`${location.protocol}//${location.hostname}:${yerel}/`:'https://tolgaarpa.github.io/halalar-app/';
   // deste, girilen tünelin ürünleriyle açılır: t=pazar | dukkan:2 | dukkan:3 | sec:<seçim> | kat:<Halalar kategorisi> | (boş = Halalar)
   const q=new URLSearchParams(location.search);
-  const t=AKTIF_T!==null?AKTIF_T:KPAZAR?'pazar':(KDT&&KDT.length)?'dukkan:'+KDS:(KST&&KST.length)?'sec:'+q.get('sec'):(KFILTRE&&KFILTRE.length)?'kat:'+KSEC:/^d[23]:/.test(id||'')?'pazar':'';
+  const t=AKTIF_T!==null?AKTIF_T:KPAZAR?'pazar':(KDT&&KDT.length)?'dukkan:'+KDS:(KST&&KST.length)?'sec:'+q.get('sec'):(KFILTRE&&KFILTRE.length)?'kat:'+KSEC:/^d[23]:/.test(id||'')?'pazar':'halalar';
   const z=Math.round(camZ);return kok+'index.html'+(t?'?t='+encodeURIComponent(t):'')+(z>0?(t?'&':'?')+'z='+z:'')+'#u='+encodeURIComponent(id)}
 target=parseFloat(new URLSearchParams(location.search).get('z')||0);
 // bulunduğun derinlik adreste tutulur (?z=): ürüne, desteye, menüye gidip geri dönünce tünel aynı noktadan açılır
