@@ -33,8 +33,10 @@ p{font-size:18px;line-height:1.55;color:var(--yumusak);max-width:40ch}
 .hizli{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
 .hizli button{border:1px solid #3a3a42;background:none;color:var(--ink);padding:8px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
 .hizli button:hover{border-color:var(--ink)}
-.ozet div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--yumusak)}
+.ozet div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--yumusak)}
 .ozet div:last-child{border-bottom:0;color:var(--ink)}
+.ozet div>:last-child{text-align:right}
+.dis-not{flex-basis:100%;margin-top:2px;font-size:14px;line-height:1.5;color:var(--muted)}
 .alanlar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .alanlar input{border:1px solid #3a3a42;padding:13px;font:500 16px Barlow,sans-serif;background:#0d0d10;color:var(--ink);outline:none;min-width:0}
 .alanlar input:focus{border-color:var(--ink)}
@@ -280,6 +282,15 @@ function ac(tur){
   (tur==='teklif'?document.getElementById('tk'):document.getElementById('kad')).focus()}
 function kapat(){form.hidden=true;bT.classList.remove('on');bA.classList.remove('on')}
 bT.onclick=()=>ac('teklif');bA.onclick=()=>ac('alim');if(YOK)document.getElementById('bToplu').hidden=true;tIsle();
+// DIŞ MAĞAZA ÜRÜNÜ (Tolga 07.12: Amazon gibi mağazaların ürünleri, onların fiyatıyla): üründe link varsa Satın al mağazaya gider;
+// teklif ve toplu teklif yok; ödeme, kargo, iade mağazada. Ortaklık bildirimi düğmelerin altında.
+const DIS=D2&&/^https:\/\//.test(D2.link||'')?{link:D2.link,ad:D2.magaza||DK.ad}:null;
+if(DIS){bT.hidden=true;bT.style.display='none';document.getElementById('bToplu').hidden=true;
+  bA.textContent='Mağazada satın al →';bA.onclick=()=>window.open(DIS.link,'_blank','noopener');
+  if(FY)document.getElementById('fy').innerHTML=`${TL(FY)}<small>${esc(DIS.ad.toLocaleUpperCase('tr-TR'))} FİYATI</small>`;
+  document.getElementById('tsl').textContent=`Satıcı: ${DIS.ad}. Ödeme, kargo ve iade mağazada, onun koşullarıyla yapılır.`;
+  const n=document.createElement('p');n.className='dis-not';n.textContent=`Fiyat ve stok mağazada değişebilir. Bu bağlantıdan yapılan alışverişten Hit Pazarı komisyon alabilir, sana ek ücret yansımaz.`;
+  bA.classList.add('on');bA.parentElement.appendChild(n)}
 form.onsubmit=async e=>{e.preventDefault();const tur=form.dataset.tur,h=document.getElementById('khata');h.textContent='';
   const tutar=tur==='teklif'?(parseInt((document.getElementById('tk').value||'').replace(/\D/g,''))||0):FY;
   if(tutar<=0){h.textContent='Teklif tutarını yaz.';return}
